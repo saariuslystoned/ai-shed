@@ -1,0 +1,40 @@
+{
+  "name": "ai-shed",
+  "version": "0.2.9",
+  "description": "Local Cursor, Antigravity, Grok, and Muse ACP delegation brokers plus gcp-cloudshell-acp, decision-switch (with jev-decision compatibility alias), stitch-mcp, notebooklm-mcp, gemini-tools, and tool-gateway, as MCP servers.",
+  "author": {
+    "name": "Ryan Saari",
+    "url": "https://github.com/saariuslystoned"
+  },
+  "homepage": "https://github.com/saariuslystoned/ai-shed",
+  "repository": "https://github.com/saariuslystoned/ai-shed",
+  "keywords": [
+    "mcp",
+    "acp",
+    "cursor-acp",
+    "antigravity-acp",
+    "grok-acp",
+    "muse-acp",
+    "decision-switch",
+    "jev-decision",
+    "stitch-mcp",
+    "notebooklm-mcp",
+    "gcp-cloudshell-acp",
+    "gemini-tools",
+    "tool-gateway",
+    "bounded-delegation"
+  ],
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "AI Shed",
+    "shortDescription": "Local Cursor, Antigravity, Grok, and Muse ACP brokers plus the decision-switch server.",
+    "longDescription": "MCP servers only: local Cursor ACP, official Antigravity ACP, local Grok CLI ACP, and Muse ACP (MSP via muse-agent-acp) delegation brokers, plus decision-switch (and deprecated compatibility alias jev-decision).",
+    "developerName": "Ryan Saari",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/saariuslystoned/ai-shed"
+  }
+}

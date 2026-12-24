@@ -1,0 +1,24 @@
+{
+  "name": "@ai-shed/cursor-acp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental local stdio MCP bridge from Codex to Cursor ACP through acpx.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs --install",
+    "doctor": "node scripts/setup.mjs --check",
+    "start": "node server.mjs",
+    "setup-runtime": "node ../acp-runtime/prepare.mjs --bridge cursor-acp",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check ../acp-runtime/host-policy.mjs && node --check broker.mjs && node --check server.mjs && node --check puppet-adapter.mjs && node --check ../acp-runtime/launcher.mjs && node --check ../acp-runtime/hop.mjs && npm test && node --test ../acp-runtime/test/*.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "acpx": "0.27.4",
+    "zod": "4.6.5"
+  }
+}

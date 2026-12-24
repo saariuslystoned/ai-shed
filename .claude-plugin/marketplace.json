@@ -1,0 +1,15 @@
+{
+  "name": "ai-shed",
+  "description": "AI Shed for Claude Code: local Cursor, Antigravity, Grok, and Muse ACP delegation brokers plus the Jev decision server.",
+  "owner": {
+    "name": "Ryan Saari",
+    "url": "https://github.com/saariuslystoned"
+  },
+  "plugins": [
+    {
+      "name": "ai-shed",
+      "source": "./",
+      "description": "Local Cursor, Antigravity, Grok, and Muse ACP delegation brokers plus the Jev decision server, as MCP servers."
+    }
+  ]
+}

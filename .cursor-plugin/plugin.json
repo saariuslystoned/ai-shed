@@ -1,0 +1,7 @@
+{
+  "name": "ai-shed",
+  "homepage": "https://github.com/saariuslystoned/ai-shed",
+  "repository": "https://github.com/saariuslystoned/ai-shed",
+  "version": "0.2.9",
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}

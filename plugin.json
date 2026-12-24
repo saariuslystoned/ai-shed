@@ -1,0 +1,9 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ai-shed",
+  "displayName": "AI Shed",
+  "homepage": "https://github.com/saariuslystoned/ai-shed",
+  "repository": "https://github.com/saariuslystoned/ai-shed",
+  "version": "0.2.9",
+  "description": "Local Cursor, Grok and Muse ACP delegation brokers plus gcp-cloudshell-acp, decision-switch (with jev-decision compatibility alias), stitch-mcp, notebooklm-mcp, gemini-tools, and tool-gateway, as MCP servers. Antigravity gets no antigravity-acp: it does not delegate to itself."
+}

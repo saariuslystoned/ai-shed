@@ -1,0 +1,115 @@
+{
+  "name": "ai-shed",
+  "version": "0.2.9",
+  "description": "Local Cursor, Antigravity, Grok, and Muse ACP delegation brokers plus gcp-cloudshell-acp, decision-switch (with jev-decision compatibility alias), stitch-mcp, notebooklm-mcp, gemini-tools, and tool-gateway, as MCP servers.",
+  "author": {
+    "name": "Ryan Saari",
+    "url": "https://github.com/saariuslystoned"
+  },
+  "homepage": "https://github.com/saariuslystoned/ai-shed",
+  "repository": "https://github.com/saariuslystoned/ai-shed",
+  "keywords": [
+    "mcp",
+    "acp",
+    "cursor-acp",
+    "antigravity-acp",
+    "grok-acp",
+    "muse-acp",
+    "decision-switch",
+    "jev-decision",
+    "stitch-mcp",
+    "notebooklm-mcp",
+    "gcp-cloudshell-acp",
+    "gemini-tools",
+    "tool-gateway",
+    "bounded-delegation"
+  ],
+  "mcpServers": {
+    "cursor-acp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/acp-runtime/launcher.mjs",
+        "cursor-acp"
+      ],
+      "env": {
+        "SAARIUS_ACP_PERMISSION_MODE": "${SAARIUS_ACP_PERMISSION_MODE:-}",
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "antigravity-acp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/acp-runtime/launcher.mjs",
+        "antigravity-acp"
+      ],
+      "env": {
+        "SAARIUS_ACP_PERMISSION_MODE": "${SAARIUS_ACP_PERMISSION_MODE:-}",
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "grok-acp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/acp-runtime/launcher.mjs",
+        "grok-acp"
+      ],
+      "env": {
+        "SAARIUS_ACP_PERMISSION_MODE": "${SAARIUS_ACP_PERMISSION_MODE:-}",
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "muse-acp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/acp-runtime/launcher.mjs",
+        "muse-acp"
+      ],
+      "env": {
+        "SAARIUS_ACP_PERMISSION_MODE": "${SAARIUS_ACP_PERMISSION_MODE:-}",
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "decision-switch": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/decision-switch/server.mjs"
+      ]
+    },
+    "jev-decision": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/jev-decision/server.mjs"
+      ]
+    },
+    "stitch-mcp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/stitch-mcp/server.mjs"
+      ]
+    },
+    "notebooklm-mcp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/notebooklm-mcp/server.mjs"
+      ]
+    },
+    "gcp-cloudshell-acp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/gcp-cloudshell-acp/server.mjs"
+      ]
+    },
+    "gemini-tools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/gemini-tools/server.mjs"
+      ]
+    },
+    "tool-gateway": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/tool-gateway/server.mjs"
+      ]
+    }
+  }
+}

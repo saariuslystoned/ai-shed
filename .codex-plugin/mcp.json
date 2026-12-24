@@ -1,0 +1,71 @@
+{
+  "mcpServers": {
+    "cursor-acp": {
+      "command": "node",
+      "args": ["acp-runtime/launcher.mjs", "cursor-acp"],
+      "cwd": ".",
+      "env": {
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "antigravity-acp": {
+      "command": "node",
+      "args": ["acp-runtime/launcher.mjs", "antigravity-acp"],
+      "cwd": ".",
+      "env": {
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "grok-acp": {
+      "command": "node",
+      "args": ["acp-runtime/launcher.mjs", "grok-acp"],
+      "cwd": ".",
+      "env": {
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "muse-acp": {
+      "command": "node",
+      "args": ["acp-runtime/launcher.mjs", "muse-acp"],
+      "cwd": ".",
+      "env": {
+        "SAARIUS_ACP_TIMEOUT_MS": "${SAARIUS_ACP_TIMEOUT_MS:-3600000}"
+      }
+    },
+    "decision-switch": {
+      "command": "node",
+      "args": ["decision-switch/server.mjs"],
+      "cwd": "."
+    },
+    "jev-decision": {
+      "command": "node",
+      "args": ["jev-decision/server.mjs"],
+      "cwd": "."
+    },
+    "stitch-mcp": {
+      "command": "node",
+      "args": ["stitch-mcp/server.mjs"],
+      "cwd": "."
+    },
+    "notebooklm-mcp": {
+      "command": "node",
+      "args": ["notebooklm-mcp/server.mjs"],
+      "cwd": "."
+    },
+    "gcp-cloudshell-acp": {
+      "command": "node",
+      "args": ["gcp-cloudshell-acp/server.mjs"],
+      "cwd": "."
+    },
+    "gemini-tools": {
+      "command": "node",
+      "args": ["gemini-tools/server.mjs"],
+      "cwd": "."
+    },
+    "tool-gateway": {
+      "command": "node",
+      "args": ["tool-gateway/server.mjs"],
+      "cwd": "."
+    }
+  }
+}

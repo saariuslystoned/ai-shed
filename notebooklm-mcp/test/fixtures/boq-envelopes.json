@@ -1,0 +1,189 @@
+{
+  "notebookIdAllowed": "11111111-2222-4333-8444-555555555555",
+  "notebookIdBlocked": "99999999-8888-4777-8666-555555555555",
+  "sourceIdAlpha": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+  "sourceIdForeign": "ffffffff-0000-4111-8222-333333333333",
+  "conversationIdExisting": "dddddddd-cccc-4bbb-8aaa-111111111111",
+  "conversationIdForeign": "eeeeeeee-ffff-4000-8111-222222222222",
+  "wizHtml": "<!doctype html><html><head><script>window.WIZ_global_data = {\"SNlM0e\":\"SYNTHETIC_CSRF_TOKEN_99\",\"FdrFJe\":\"-771122334455\",\"cfb2h\":\"boq_labs-tailwind-frontend_20260514.11_p0\"};</script></head><body></body></html>",
+  "rpcPayloads": {
+    "wXbhsf": [
+      [
+        [
+          "Allowed Research Notebook",
+          [[["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"], "Architecture Doc"]],
+          "11111111-2222-4333-8444-555555555555",
+          "📘",
+          null,
+          [1, false]
+        ],
+        [
+          "Out Of Scope Notebook",
+          [[["ffffffff-0000-4111-8222-333333333333"], "Foreign Confidential Doc"]],
+          "99999999-8888-4777-8666-555555555555",
+          "📕",
+          null,
+          [1, true]
+        ]
+      ]
+    ],
+    "rLM1Ne": [
+      [
+        "Allowed Research Notebook",
+        [
+          [
+            ["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"],
+            "Architecture Doc",
+            [null, 1420, null, null, null, null, null, ["https://example.com/arch"]],
+            [null, 2]
+          ]
+        ],
+        "11111111-2222-4333-8444-555555555555",
+        "📘",
+        null,
+        [1, false]
+      ]
+    ],
+    "EEr8Nb": [
+      [
+        [
+          "google-drive",
+          "Google Drive",
+          true,
+          [["search_drive"], ["read_drive_file"]]
+        ]
+      ]
+    ],
+    "hizoJc": [
+      [
+        ["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"],
+        "Architecture Doc"
+      ],
+      null,
+      null,
+      [
+        [
+          [
+            [
+              0,
+              42,
+              [
+                [
+                  [0, 22, ["First indexed paragraph", [true, false, false, null]]],
+                  [22, 42, [" from NotebookLM.\n", null]]
+                ],
+                [null, 1]
+              ]
+            ],
+            [
+              43,
+              95,
+              [
+                [
+                  [43, 95, ["Second indexed paragraph with grounded details.\n", null]]
+                ],
+                [null, 0]
+              ]
+            ],
+            [
+              96,
+              140,
+              null,
+              null,
+              [
+                1,
+                2,
+                [
+                  [
+                    96,
+                    140,
+                    [
+                      [
+                        96,
+                        115,
+                        [
+                          [
+                            96,
+                            115,
+                            [[[96, 115, ["RPC ID", [true]]]], [null, 0]]
+                          ]
+                        ]
+                      ],
+                      [
+                        116,
+                        140,
+                        [
+                          [
+                            116,
+                            140,
+                            [[[116, 140, ["ASU5Oe", null]]], [null, 0]]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "tr032e": [
+      [
+        [
+          null,
+          ["Concise architecture summary."],
+          [["boq", "rpc", "read-only"]],
+          []
+        ]
+      ]
+    ],
+    "ASU5Oe": [
+      [
+        [
+          "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+          [
+            [
+              [[["Grounded passage alpha ", "matching query."]]],
+              1,
+              [[null, 0, 39]]
+            ],
+            [
+              [[["Grounded passage beta matching query."]]],
+              2,
+              [[null, 40, 77]]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "EylDcb": [
+      [1, 300, 12],
+      [2, 50, 3]
+    ],
+    "hPTbtc": [
+      [
+        ["dddddddd-cccc-4bbb-8aaa-111111111111", "Prior Thread"]
+      ]
+    ],
+    "khqZz": [
+      [
+        [
+          "turn-ans-0001",
+          [1730000001, 0],
+          2,
+          null,
+          [["Prior grounded answer.", null, ["dddddddd-cccc-4bbb-8aaa-111111111111", "turn-ans-0001", 1]]],
+          1
+        ],
+        [
+          "turn-q-0001",
+          [1730000000, 0],
+          1,
+          "Prior question?"
+        ]
+      ]
+    ]
+  }
+}

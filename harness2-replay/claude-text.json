@@ -1,0 +1,70 @@
+{
+  "executor": "claude",
+  "binary": "claude",
+  "subscription_auth_methods": ["claude.ai"],
+  "api_provider": "firstParty",
+  "blocked_env": [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "ANTHROPIC_BASE_URL",
+    "CLAUDE_API_KEY",
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CODE_USE_BEDROCK",
+    "CLAUDE_CODE_USE_VERTEX"
+  ],
+  "disabled_builtin_plugins": [
+    "agents-md@builtin",
+    "claude-test@builtin",
+    "diff@builtin",
+    "mermaid@builtin",
+    "plugin-authoring@builtin",
+    "responsive-mode@builtin",
+    "sec-default@builtin",
+    "telemetry@builtin",
+    "tips@builtin"
+  ],
+  "required_flags": [
+    "--print",
+    "--verbose",
+    "--output-format",
+    "--include-partial-messages",
+    "--restricted",
+    "--setting-sources",
+    "--disable-slash-commands",
+    "--tools",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "--settings",
+    "--permission-mode",
+    "--permission-prompts",
+    "--no-session-persistence",
+    "--no-chrome",
+    "--model",
+    "--effort"
+  ],
+  "launch": {
+    "output_format": "stream-json",
+    "tools": "",
+    "setting_sources": "",
+    "permission_mode": "dontAsk",
+    "permission_prompts": "none",
+    "effort": "high",
+    "mcp_config": {"mcpServers": {}},
+    "settings": {
+      "disableAllHooks": true,
+      "disableClaudeAiConnectors": true
+    }
+  },
+  "bounds": {
+    "max_calls": 9,
+    "preflight_timeout_seconds": 20,
+    "token_allowance": 200000,
+    "stream_byte_cap": 4000000,
+    "answer_char_cap": 1000000
+  },
+  "init": {
+    "tools": [],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk"
+  }
+}

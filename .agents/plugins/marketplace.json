@@ -1,0 +1,20 @@
+{
+  "name": "ai-shed",
+  "interface": {
+    "displayName": "AI Shed"
+  },
+  "plugins": [
+    {
+      "name": "ai-shed",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

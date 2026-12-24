@@ -1,0 +1,25 @@
+{
+  "name": "@ai-shed/muse-acp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental local stdio MCP bridge to Muse ACP through acpx and the muse-agent-acp MSP adapter.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs --install",
+    "doctor": "node scripts/setup.mjs --check",
+    "start": "node server.mjs",
+    "setup-runtime": "node ../acp-runtime/prepare.mjs --bridge muse-acp",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check ../acp-runtime/host-policy.mjs && node --check ../acp-runtime/redaction.mjs && node --check ../acp-runtime/job-text.mjs && node --check broker.mjs && node --check server.mjs && node --check tools.mjs && node --check server-errors.mjs && node --check adapter/server.mjs && node --check adapter/msp-client.mjs && node --check adapter/translate.mjs && node --check ../muse-agent-acp/server.mjs && node --check ../acp-runtime/launcher.mjs && node --check ../acp-runtime/hop.mjs && npm test && node --test ../muse-agent-acp/test/*.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.15.0",
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "acpx": "0.27.4",
+    "zod": "4.6.5"
+  }
+}

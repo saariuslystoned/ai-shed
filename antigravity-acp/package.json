@@ -1,0 +1,25 @@
+{
+  "name": "@ai-shed/antigravity-acp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental local stdio MCP bridge from Codex to official Google Antigravity ACP through acpx 0.27.4.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs --install",
+    "doctor": "node scripts/setup.mjs --check",
+    "start": "node server.mjs",
+    "serve": "node ../acp-runtime/launcher.mjs antigravity-acp --transport http",
+    "setup-runtime": "node ../acp-runtime/prepare.mjs --bridge antigravity-acp",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check contract.mjs && node --check ../acp-runtime/host-policy.mjs && node --check ../acp-runtime/redaction.mjs && node --check ../acp-runtime/job-text.mjs && node --check ../acp-runtime/untrusted-text.mjs && node --check broker.mjs && node --check server.mjs && node --check tools.mjs && node --check shed.mjs && node --check ../acp-runtime/shed/http-host.mjs && node --check ../acp-runtime/repo-allowlist.mjs && node --check ../acp-runtime/agent-user.mjs && node --check ../acp-runtime/agent-user-worker.mjs && node --check ../acp-runtime/shed/tools.mjs && node --check ../acp-runtime/shed/tasks.mjs && node --check ../acp-runtime/shed/caller-defaults.mjs && node --check ../acp-runtime/access-auth.mjs && node --check ../acp-runtime/shed/sessions.mjs && node --check ../acp-runtime/shed/card.mjs && node --check ../acp-runtime/shed/grokbot-receipts.mjs && node --check ../acp-runtime/shed/viewer-redact.mjs && node --check ../acp-runtime/launcher.mjs && node --check ../acp-runtime/hop.mjs && node --check ../builder/builder.mjs && node --check ../builder/events.mjs && node --check ../builder/github-app.mjs && node --check ../builder/store.mjs && node --check ../builder/text.mjs && npm test && node --test ../acp-runtime/test/*.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "acpx": "0.27.4",
+    "zod": "4.6.5"
+  }
+}

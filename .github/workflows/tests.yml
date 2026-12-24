@@ -1,0 +1,111 @@
+name: Tests
+# Default CI is hermetic: provider-free unit and packaging suites only.
+# No job launches a harness, authenticates or probes a subscription, runs a
+# live smoke, or performs live-host census; those flows must never be added
+# to default CI. `bin/verify-ai-shed live` refuses to run under CI for the
+# same reason.
+#
+# Both jobs run `bin/verify-ai-shed quick` on Node 24, the minimum version
+# supported by the bridge packages. The verifier stops at the first failure.
+# The macOS job runs on pushes to main, on workflow_dispatch
+# and on pull requests carrying the `ci:macos` label; other pull requests skip
+# it (#68: macOS minutes bill at 10x and every macOS-only failure on record
+# was a single-cell flake). `pull_request` fires on opened, synchronize and
+# reopened only, so a label added to an open pull request takes effect from
+# its next push; to run macOS on demand, dispatch the workflow on the branch.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One group per pull request, where a newer push cancels the superseded run.
+# Every other run (a push to main, a dispatch) gets a group of its own: GitHub
+# keeps at most one pending run per group and replaces it with a newer one,
+# so a shared group could still drop a main commit's only automatic macOS run.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    # The job name is the check-run name the main-branch ruleset requires. A
+    # manual dispatch on a branch reports its check runs on that branch's head
+    # too, under a different name, so a green dispatch of the bare branch can
+    # never stand in for the pull request's run of the merge ref. This job
+    # always runs, so its name expression is always evaluated.
+    name: bin/verify-ai-shed quick${{ github.event_name == 'workflow_dispatch' && ' (dispatch)' || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # The step list is anchored here and aliased by the macOS job, so there is
+    # one place to edit.
+    steps: &verify-steps
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.21.0"
+          cache: npm
+          cache-dependency-path: |
+            antigravity-acp/package-lock.json
+            cursor-acp/package-lock.json
+            grok-acp/package-lock.json
+            muse-acp/package-lock.json
+            muse-agent-acp/package-lock.json
+
+      # The verifier's workflow check. Pinned release asset, checksum from the
+      # release's actionlint_1.7.12_checksums.txt; nothing is piped to a shell.
+      - name: Install actionlint 1.7.12
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+        run: |
+          set -euo pipefail
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) asset=linux_amd64; sha256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 ;;
+            Darwin-arm64) asset=darwin_arm64; sha256=aba9ced2dee8d27fecca3dc7feb1a7f9a52caefa1eb46f3271ea66b6e0e6953f ;;
+            *) echo "no pinned actionlint asset for $(uname -s)-$(uname -m)" >&2; exit 1 ;;
+          esac
+          archive="$RUNNER_TEMP/actionlint_${ACTIONLINT_VERSION}_${asset}.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_${asset}.tar.gz"
+          echo "${sha256}  ${archive}" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/actionlint" actionlint
+          echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
+
+      - name: Install package dependencies from lockfiles
+        run: |
+          for package in antigravity-acp cursor-acp grok-acp muse-acp muse-agent-acp; do
+            npm ci --ignore-scripts --no-audit --no-fund --prefix "$package"
+          done
+
+      - name: Verify
+        run: bin/verify-ai-shed quick
+
+  # An explicit job with a literal name rather than a matrix cell: a
+  # job-level `if` is evaluated before a matrix expands, so a skipped matrix
+  # job would not report a stable check name.
+  # Plain name on purpose: a skipped job renders a name expression unevaluated
+  # in the checks list, and this job is not the required check.
+  verify-macos:
+    name: bin/verify-ai-shed quick / macos-26
+    runs-on: macos-26
+    timeout-minutes: 30
+    if: >-
+      github.event_name != 'pull_request'
+      || contains(github.event.pull_request.labels.*.name, 'ci:macos')
+    steps: *verify-steps

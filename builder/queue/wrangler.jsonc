@@ -1,0 +1,23 @@
+// Inert template. Supply a private route and tenant registry separately.
+// GITHUB_WEBHOOK_SECRET and BUILDER_QUEUE_SECRET must be Worker secrets.
+{
+  "name": "ai-shed-queue",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "durable_objects": {
+    "bindings": [{ "name": "BUILDER_QUEUE", "class_name": "BuilderQueue" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BuilderQueue"] }],
+  "vars": {
+    "AI_SHED_CONFIG": { "version": 1, "tenants": [] },
+    "BUILDER_QUEUE_MAX_RUNNING": "2",
+    "BUILDER_QUEUE_MAX_RUNNING_PER_REPO": "1",
+    "BUILDER_QUEUE_LEASE_MS": "180000",
+    "BUILDER_QUEUE_MAX_LEASE_MS": "21600000",
+    "BUILDER_QUEUE_RETRY_DELAYS_MS": "120000,900000"
+  },
+  "observability": { "enabled": true }
+}

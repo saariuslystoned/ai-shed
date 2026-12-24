@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "tenants": ["example-org"],
+  "reposRoot": "/srv/example/repos",
+  "publicHost": "worker.example.invalid",
+  "sessionBaseUrl": "https://worker.example.invalid",
+  "commitAuthor": "Example Worker <worker@example.invalid>",
+  "claudeCallers": [],
+  "builder": {
+    "appSlug": "example-issue-helper",
+    "callerLabel": "example-builder",
+    "reviewLogins": [],
+    "queueHost": "example-node",
+    "queueUrl": "https://queue.example.invalid"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "antigravity-acp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/acp-runtime/launcher.mjs", "antigravity-acp"]
+    },
+    "grok-acp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/acp-runtime/launcher.mjs", "grok-acp"]
+    },
+    "muse-acp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/acp-runtime/launcher.mjs", "muse-acp"]
+    },
+    "decision-switch": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/decision-switch/server.mjs"]
+    },
+    "jev-decision": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/jev-decision/server.mjs"]
+    },
+    "stitch-mcp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/stitch-mcp/server.mjs"]
+    },
+    "notebooklm-mcp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/notebooklm-mcp/server.mjs"]
+    },
+    "gcp-cloudshell-acp": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/gcp-cloudshell-acp/server.mjs"]
+    },
+    "gemini-tools": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/gemini-tools/server.mjs"]
+    },
+    "tool-gateway": {
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/tool-gateway/server.mjs", "--exclude-backend", "cursor-acp"]
+    }
+  }
+}

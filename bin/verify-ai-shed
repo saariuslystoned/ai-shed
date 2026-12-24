@@ -1,0 +1,113 @@
+#!/bin/sh
+# bin/verify-ai-shed: the tiered verifier CI calls as its single entry point.
+# FEATURE_MAP.md names, per product surface, the quick line here that proves it.
+#
+#   bin/verify-ai-shed quick   offline and credential-free; the check CI requires
+#   bin/verify-ai-shed full    quick, then the longer offline checks
+#   bin/verify-ai-shed live    operator-only: probes this machine's broker and
+#                              server setup; refuses to run under CI
+#
+# Every check is one plain line. `set -eu` makes the first failing line fatal,
+# so no finding is masked: no pipelines (POSIX sh is dash on the Ubuntu
+# runner, where pipefail is not portable), no `|| true`, no loop around a
+# check. One run reports one failure; fix it and run again. This script
+# installs nothing: `npm ci` in each package, python3 and actionlint come from
+# the machine or from the workflow's setup steps (README, "Verify");
+# `node scripts/check-deps.mjs` names what is missing.
+#
+# The quick tier is the block between `# quick: begin` and `# quick: end`.
+# scripts/check-feature-map.mjs reads that block as text: a FEATURE_MAP.md row's
+# Quick verifier must be one of its lines. Keep every line in the block a check.
+set -eu
+cd "$(dirname "$0")/.."
+
+tier="${1:-}"
+case "$tier" in
+  quick|full|live) ;;
+  *) printf 'usage: bin/verify-ai-shed quick|full|live\n' >&2; exit 2 ;;
+esac
+
+if [ "$tier" = live ]; then
+  if [ -n "${GITHUB_ACTIONS:-}${CI:-}" ]; then
+    printf 'verify-ai-shed: the live tier is operator-only and never runs in CI\n' >&2
+    exit 2
+  fi
+  # Printed first, so it shows even when a probe below fails: what this tier
+  # never runs, because it sends real requests, spends, deploys or needs the worker
+  # (FEATURE_MAP.md, "Live and operator-only", lists them per surface).
+  printf 'verify-ai-shed: live never runs these; an operator runs them by hand:\n'
+  printf '  npm run smoke --prefix <antigravity-acp|cursor-acp|grok-acp|muse-acp>\n'
+  printf '  node decision-switch/server.mjs --probe     node stitch-mcp/server.mjs --probe\n'
+  printf '  node gcp-cloudshell-acp/server.mjs --probe --project <id>\n'
+  printf '  node stitch-mcp/server.mjs --refresh-tools  node stitch-mcp/server.mjs --sync-1pass\n'
+  printf '  node scripts/deploy-service.mjs verify          scripts/shed-serve.sh --check\n'
+  printf '  scripts/setup-agent-user.sh --check     python3 harness2-replay/replay.py --executor claude --preflight\n'
+  printf '  npx wrangler@4 deploy (from builder/queue/)\n'
+  # Read-only probes of this machine's setup: which route or prepared runtime
+  # each server would use. No model turn is started and no secret value is
+  # printed; the broker doctors read the installed runtime and vendor CLI.
+  node decision-switch/server.mjs --check
+  node stitch-mcp/server.mjs --check
+  node notebooklm-mcp/server.mjs --check
+  node gcp-cloudshell-acp/server.mjs --check
+  node gemini-tools/server.mjs --check
+  node tool-gateway/server.mjs --check
+  npm run doctor --prefix antigravity-acp
+  npm run doctor --prefix cursor-acp
+  npm run doctor --prefix grok-acp
+  npm run doctor --prefix muse-acp
+  printf 'verify-ai-shed: live passed\n'
+  exit 0
+fi
+
+# quick: offline and credential-free. Cheap structural checks first, suites last.
+# Every quick check runs with TMPDIR set to one fresh ai-shed-verify-tmp-*
+# directory, and the last quick line fails if any check left an entry in it
+# (test files import acp-runtime/test/isolated-tmpdir.mjs first, so a passing
+# run leaves nothing). The caller's TMPDIR comes back for the full tier.
+caller_tmpdir=${TMPDIR:-/tmp}
+TMPDIR=$(node scripts/check-tmp-clean.mjs --create)
+export TMPDIR
+# quick: begin
+node scripts/check-feature-map.mjs
+node scripts/check-deps.mjs
+node scripts/check-files.mjs
+actionlint -shellcheck= -pyflakes=
+# 4b825dc… is git's empty tree (SHA-1; this repository's object format), so
+# every tracked file is checked for trailing whitespace, space before tab and
+# blank lines at EOF. Raw captured logs under proof/ are evidence and keep
+# their bytes.
+git diff --check 4b825dc642cb6eb9a060e54bf8d69288fbee4904 -- . ':(exclude)proof/*.log'
+node --test scripts/test/*.test.mjs
+# Bound concurrent child-process fixtures so a busy host can install signal
+# handlers before the deliberately short timeout probes fire.
+node --test --test-concurrency=4 acp-runtime/test/*.test.mjs
+npm test --prefix antigravity-acp
+npm test --prefix cursor-acp
+npm test --prefix grok-acp
+npm test --prefix muse-acp
+npm test --prefix muse-agent-acp
+node --test decision-switch/test/*.test.mjs
+node --test stitch-mcp/test/*.test.mjs
+node --test notebooklm-mcp/test/*.test.mjs
+node --test gcp-cloudshell-acp/test/*.test.mjs
+node --test gemini-tools/test/*.test.mjs
+node --test tool-gateway/test/*.test.mjs
+node --test builder/queue/test/*.test.mjs
+python3 -m unittest discover -s harness2-replay/tests -v
+node scripts/check-tmp-clean.mjs
+# quick: end
+TMPDIR=$caller_tmpdir
+printf 'verify-ai-shed: quick passed\n'
+[ "$tier" = full ] || exit 0
+
+# full: quick, then the longer offline checks. Today every offline suite is
+# fast enough for quick; this tier adds the installed dependency trees
+# (missing, invalid or extraneous packages against each manifest) and is
+# where a slow offline suite goes when one arrives.
+npm ls --prefix antigravity-acp
+npm ls --prefix cursor-acp
+npm ls --prefix grok-acp
+npm ls --prefix muse-acp
+npm ls --prefix muse-agent-acp
+printf 'verify-ai-shed: full passed\n'

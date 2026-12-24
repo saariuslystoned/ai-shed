@@ -1,0 +1,11 @@
+{
+  "currentModelId": "gemini-4-neon-high",
+  "availableModelIds": [
+    "gemini-4-neon-high",
+    "gemini-3.1-pro",
+    "gemini-3-flash"
+  ],
+  "availableModels": [
+    { "modelId": "gemini-4-neon-high", "name": "Gemini 4 Neon High" }
+  ]
+}
