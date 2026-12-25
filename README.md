@@ -19,7 +19,7 @@ claude plugin marketplace add saariuslystoned/ai-shed
 claude plugin install ai-shed@ai-shed
 ```
 
-For delegation, install and sign in to the chosen vendor CLI separately. Prepare the pinned runtime from the plugin checkout, using the same Node version as your client:
+For delegation, install and sign in to the chosen vendor CLI separately (`cursor-agent` for `cursor-acp`, `grok` for `grok-acp`, `muse` for `muse-acp`, or `agy_acp_server.par` for `antigravity-acp`; see [routes](docs/ROUTES.md#acp-delegation-bridges) for the subscription/auth split between `cursor-agent` and `grok`). Prepare the pinned runtime from the plugin checkout, using the same Node version as your client:
 
 ```sh
 node acp-runtime/prepare.mjs --bridge cursor-acp
